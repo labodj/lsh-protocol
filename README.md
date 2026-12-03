@@ -236,7 +236,8 @@ python3 tools/generate_lsh_protocol.py --check
 ```
 
 To replay the examples against the schema and an independent MsgPack implementation,
-install `jsonschema` and `msgpack` in your test environment and run
+install the pinned dependencies with `python -m pip install -r tests/requirements.txt`
+in your test environment and run
 `python -m unittest discover -s tests`.
 
 CI also checks generated protocol files in the public consumer repositories
@@ -246,6 +247,8 @@ each consumer must match one complete canonical revision (current or immediately
 previous), including its vendored inputs and generated output bytes. After updating
 the three subtrees, dispatch CI with `require_current` enabled or run
 `python tools/check_consumer_drift.py` in a workspace containing all three repos.
+The CI summary records the consumer commits. Enter those SHAs as `core_ref`,
+`bridge_ref`, and `coordinator_ref` in a manual run to replay the same comparison.
 
 Generate outputs for the public consumers:
 
