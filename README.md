@@ -18,6 +18,32 @@ protocol copy in your project stays reproducible.
 
 ## Where This Fits
 
+To build or try LSH, start with the
+[installation guide and hardware-free demo](https://github.com/labodj/labo-smart-home).
+The controller, bridge and coordinator already include the protocol definitions.
+
+### A complete two-relay exchange
+
+This example uses newline-delimited JSON on the controller UART. The details
+declare actuator IDs 1 and 5 in that order. In each state byte, bit 0 therefore
+belongs to ID 1 and bit 1 to ID 5.
+
+| Sender     | Payload                                      | What the receiver learns or does   |
+| ---------- | -------------------------------------------- | ---------------------------------- |
+| Controller | `{"p":4}`                                    | The controller has restarted.      |
+| Bridge     | `{"p":10}`                                   | Ask for the device details.        |
+| Controller | `{"p":1,"v":3,"n":"panel","a":[1,5],"b":[]}` | IDs 1 and 5 are present.           |
+| Bridge     | `{"p":11}`                                   | Ask for the current outputs.       |
+| Controller | `{"p":2,"s":[2]}`                            | Only relay 5 is on.                |
+| Bridge     | `{"p":13,"i":1,"s":1}`                       | Turn on relay 1.                   |
+| Controller | `{"p":2,"s":[3]}`                            | Both relays are now on.            |
+
+The same logical payloads can use framed MsgPack. The
+[golden vectors](./shared/lsh_protocol_golden_payloads.json) give individual
+byte-level examples for testing a codec.
+
+### Implementations
+
 The protocol is shared by these repositories:
 
 - `lsh-core`: the firmware-side controller implementation
@@ -137,26 +163,6 @@ The current shared transport rules are:
 The base protocol does not decide how many hops a deployment has, whether a
 bridge exists, whether commands are forwarded, how state is projected into
 Homie, or how Home Assistant discovery is handled. Those are profile decisions.
-
-### A complete two-relay exchange
-
-This example uses newline-delimited JSON on the controller UART. The details
-declare actuator IDs 1 and 5 in that order. In each state byte, bit 0 therefore
-belongs to ID 1 and bit 1 to ID 5.
-
-| Sender     | Payload                                      | What the receiver learns or does   |
-| ---------- | -------------------------------------------- | ---------------------------------- |
-| Controller | `{"p":4}`                                    | The controller has restarted.      |
-| Bridge     | `{"p":10}`                                   | Ask for the device details.        |
-| Controller | `{"p":1,"v":3,"n":"panel","a":[1,5],"b":[]}` | IDs 1 and 5 are present.           |
-| Bridge     | `{"p":11}`                                   | Ask for the current outputs.       |
-| Controller | `{"p":2,"s":[2]}`                            | Only relay 5 is on.                |
-| Bridge     | `{"p":13,"i":1,"s":1}`                       | Turn on relay 1.                   |
-| Controller | `{"p":2,"s":[3]}`                            | Both relays are now on.            |
-
-The same logical payloads can use framed MsgPack. The
-[golden vectors](./shared/lsh_protocol_golden_payloads.json) give individual
-byte-level examples for testing a codec.
 
 ## Trusted Environment
 
