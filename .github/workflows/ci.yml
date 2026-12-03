@@ -29,7 +29,7 @@ permissions:
   contents: read
 
 jobs:
-  validate-generated-shared-doc:
+  validate-protocol:
     runs-on: ubuntu-latest
     timeout-minutes: 5
 
@@ -62,14 +62,6 @@ jobs:
             --bridge-root "${RUNNER_TEMP}/lsh-bridge" \
             --coordinator-root "${RUNNER_TEMP}/labo-smart-home-coordinator"
 
-  lint-markdown:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
@@ -79,7 +71,6 @@ jobs:
         run: npx --yes markdownlint-cli2@0.24.2
 
   cross-repo-protocol-drift:
-    needs: validate-generated-shared-doc
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -129,8 +120,7 @@ jobs:
 
   release:
     needs:
-      - validate-generated-shared-doc
-      - lint-markdown
+      - validate-protocol
       - cross-repo-protocol-drift
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
