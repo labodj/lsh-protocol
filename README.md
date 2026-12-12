@@ -308,3 +308,17 @@ Use these concepts precisely:
 Small documentation or generator-quality changes do not necessarily imply a new
 wire protocol major. Any payload shape or command meaning change must be handled
 with the same care as a firmware/API compatibility change.
+
+### Serial recovery fixtures
+
+The `uartRecovery` cases in `shared/lsh_protocol_golden_payloads.json` use a
+two-byte receive buffer. Each byte in `uart` produces one event. A dot means
+incomplete, `D` discards a malformed frame and `F` completes the frame in
+`recovered`. These short traces exercise framing independently of MessagePack
+decoding. Both firmware receivers replay them.
+
+The manifest hashes the generator separately from the wire specification.
+A comment-only change can therefore produce a new manifest with the same
+`specRevision`. During a coordinated update `--allow-previous` accepts only
+the immediately preceding complete manifest. Run the default strict check
+after refreshing all three consumers.
