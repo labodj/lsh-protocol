@@ -2,15 +2,19 @@
 
 [![Build Status](https://github.com/labodj/lsh-protocol/actions/workflows/ci.yml/badge.svg)](https://github.com/labodj/lsh-protocol/actions/workflows/ci.yml)
 [![Latest Release](https://img.shields.io/github/v/release/labodj/lsh-protocol?display_name=tag&sort=semver)](https://github.com/labodj/lsh-protocol/releases/latest)
-[![License](https://img.shields.io/github/license/labodj/lsh-protocol.svg)](https://github.com/labodj/lsh-protocol/blob/main/LICENSE)
 
-`lsh-protocol` is the shared contract that keeps the public LSH repositories
-aligned on the same wire format.
+**[Start with Labo Smart Home](https://github.com/labodj/labo-smart-home#quick-start)**
+·
+[Command reference](https://github.com/labodj/labo-smart-home/blob/main/COMMANDS.md)
 
-It does not contain firmware logic, Node-RED flows, automation rules, or device
-configuration. It contains the part that needs to stay identical everywhere: wire
-keys, command IDs, click IDs, golden payloads, compatibility metadata, and the
-generator that turns those definitions into code for the public LSH projects.
+Setting up lights? You can skip this repository. The firmware and coordinator
+already include the message definitions.
+
+**Writing an integration?** Follow
+[a two-relay exchange](#a-complete-two-relay-exchange) and compare your messages
+with the [golden payloads](./shared/lsh_protocol_golden_payloads.json). This
+repository defines wire keys, command and click IDs, compatibility metadata and
+the code generator.
 
 The `main` branch can move ahead while coordinated work is in progress. If you
 are building outside the public LSH repositories, vendor a tagged release so the
@@ -18,9 +22,8 @@ protocol copy in your project stays reproducible.
 
 ## Where This Fits
 
-To build or try LSH, start with the
-[installation guide and hardware-free demo](https://github.com/labodj/labo-smart-home).
-The controller, bridge and coordinator already include the protocol definitions.
+Use these examples to check how a device announces its relays and reports a
+state change. Match the wire version used by your firmware.
 
 ### A complete two-relay exchange
 
