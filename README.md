@@ -1,34 +1,29 @@
-# Labo Smart Home · Protocol
+# Labo Smart Home Protocol
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/labodj/lsh-protocol/main/assets/lsh-protocol-dark.webp">
-  <img align="right" width="100" height="100" alt="" src="https://raw.githubusercontent.com/labodj/lsh-protocol/main/assets/lsh-protocol.webp">
+  <img align="right" width="84" height="84" alt="" src="https://raw.githubusercontent.com/labodj/lsh-protocol/main/assets/lsh-protocol.webp">
 </picture>
 
-[![Build Status](https://github.com/labodj/lsh-protocol/actions/workflows/ci.yml/badge.svg)](https://github.com/labodj/lsh-protocol/actions/workflows/ci.yml)
-[![Latest Release](https://img.shields.io/github/v/release/labodj/lsh-protocol?display_name=tag&sort=semver)](https://github.com/labodj/lsh-protocol/releases/latest)
+This specification describes how the parts of
+[Labo Smart Home](https://github.com/labodj/labo-smart-home) exchange messages.
+For example, a network bridge can ask a wired controller which relays it has,
+switch one on and check the result.
 
-**[Start with Labo Smart Home](https://github.com/labodj/labo-smart-home#quick-start)**
-·
-[Command reference](https://github.com/labodj/labo-smart-home/blob/main/COMMANDS.md)
+Use it to build your own controller, bridge or integration in any language.
+The examples include the exact bytes you can compare with your implementation.
+The standard firmware already includes the definitions.
 
-Setting up lights? You can skip this repository. The firmware and coordinator
-already include the message definitions.
-
-**Writing an integration?** Follow
-[a two-relay exchange](#a-complete-two-relay-exchange) and compare your messages
-with the [golden payloads](./shared/lsh_protocol_golden_payloads.json). This
-repository defines wire keys, command and click IDs, compatibility metadata and
-the code generator.
-
-The `main` branch can move ahead while coordinated work is in progress. If you
-are building outside the public LSH repositories, vendor a tagged release so the
-protocol copy in your project stays reproducible.
+**[See an exchange](#a-complete-two-relay-exchange)** ·
+[Look up a message](./shared/lsh_protocol.md) ·
+[Check your encoding](./shared/lsh_protocol_golden_payloads.json)
 
 ## Where This Fits
 
-Use these examples to check how a device announces its relays and reports a
-state change. Match the wire version used by your firmware.
+The controller and bridge exchange messages over a serial connection. The bridge
+also carries messages over MQTT, so software on another computer can participate.
+The [roles guide](./docs/profiles-and-roles.md) explains what each participant
+sends and when.
 
 ### A complete two-relay exchange
 
@@ -69,6 +64,9 @@ This repository stays lower level. It explains the contract and gives maintainer
 one place to update it before regenerating the consumer-specific outputs.
 
 ## Documentation
+
+[![Build Status](https://github.com/labodj/lsh-protocol/actions/workflows/ci.yml/badge.svg)](https://github.com/labodj/lsh-protocol/actions/workflows/ci.yml)
+[![Latest Release](https://img.shields.io/github/v/release/labodj/lsh-protocol?display_name=tag&sort=semver)](https://github.com/labodj/lsh-protocol/releases/latest)
 
 The full documentation map lives in [DOCS.md](./DOCS.md). Start there when you
 need to choose between the generated wire reference, the hand-written roles
