@@ -1,18 +1,14 @@
-<h1 align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/labodj/lsh-protocol/main/assets/lsh-protocol-dark.webp">
-    <img width="96" height="96" alt="" src="https://raw.githubusercontent.com/labodj/lsh-protocol/main/assets/lsh-protocol.webp">
-  </picture><br>
-  Labo Smart Home Protocol
-</h1>
+<h1 align="center"><picture><source media="(prefers-color-scheme: dark)"
+  srcset="https://raw.githubusercontent.com/labodj/lsh-protocol/main/assets/lsh-protocol-dark.webp"
+><img width="96" height="96" alt=""
+  src="https://raw.githubusercontent.com/labodj/lsh-protocol/main/assets/lsh-protocol.webp"
+></picture><br>Labo Smart Home Protocol</h1>
 
 <p align="center">
-  <a href="https://github.com/labodj/lsh-protocol/actions/workflows/ci.yml">
-    <img alt="CI" src="https://github.com/labodj/lsh-protocol/actions/workflows/ci.yml/badge.svg">
-  </a>
-  <a href="https://github.com/labodj/lsh-protocol/releases/latest">
-    <img alt="Latest Release" src="https://img.shields.io/github/v/release/labodj/lsh-protocol?display_name=tag&amp;sort=semver">
-  </a>
+  <a href="https://github.com/labodj/lsh-protocol/actions/workflows/ci.yml"><img
+    alt="CI" src="https://github.com/labodj/lsh-protocol/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/labodj/lsh-protocol/releases/latest"><img
+    alt="Latest Release" src="https://img.shields.io/github/v/release/labodj/lsh-protocol?display_name=tag&amp;sort=semver"></a>
 </p>
 
 **Build your own controller, bridge or integration.** This specification
