@@ -1,18 +1,26 @@
-# Labo Smart Home Protocol
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/labodj/lsh-protocol/main/assets/lsh-protocol-dark.webp">
+    <img width="96" height="96" alt="" src="https://raw.githubusercontent.com/labodj/lsh-protocol/main/assets/lsh-protocol.webp">
+  </picture><br>
+  Labo Smart Home Protocol
+</h1>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/labodj/lsh-protocol/main/assets/lsh-protocol-dark.webp">
-  <img align="right" width="84" height="84" alt="" src="https://raw.githubusercontent.com/labodj/lsh-protocol/main/assets/lsh-protocol.webp">
-</picture>
+<p align="center">
+  <a href="https://github.com/labodj/lsh-protocol/actions/workflows/ci.yml">
+    <img alt="CI" src="https://github.com/labodj/lsh-protocol/actions/workflows/ci.yml/badge.svg">
+  </a>
+  <a href="https://github.com/labodj/lsh-protocol/releases/latest">
+    <img alt="Latest Release" src="https://img.shields.io/github/v/release/labodj/lsh-protocol?display_name=tag&amp;sort=semver">
+  </a>
+</p>
 
-This specification describes how the parts of
-[Labo Smart Home](https://github.com/labodj/labo-smart-home) exchange messages.
-For example, a network bridge can ask a wired controller which relays it has,
-switch one on and check the result.
+**Build your own controller, bridge or integration.** This specification
+describes how [Labo Smart Home](https://github.com/labodj/labo-smart-home)
+devices exchange messages, from listing the relays to switching one on.
 
-Use it to build your own controller, bridge or integration in any language.
-The examples include the exact bytes you can compare with your implementation.
-The standard firmware already includes the definitions.
+Compare the bytes your code sends with the reference examples in any language.
+If you use the standard firmware, the message definitions are already included.
 
 **[See an exchange](#a-complete-two-relay-exchange)** ·
 [Look up a message](./shared/lsh_protocol.md) ·
@@ -64,9 +72,6 @@ This repository stays lower level. It explains the contract and gives maintainer
 one place to update it before regenerating the consumer-specific outputs.
 
 ## Documentation
-
-[![Build Status](https://github.com/labodj/lsh-protocol/actions/workflows/ci.yml/badge.svg)](https://github.com/labodj/lsh-protocol/actions/workflows/ci.yml)
-[![Latest Release](https://img.shields.io/github/v/release/labodj/lsh-protocol?display_name=tag&sort=semver)](https://github.com/labodj/lsh-protocol/releases/latest)
 
 The full documentation map lives in [DOCS.md](./DOCS.md). Start there when you
 need to choose between the generated wire reference, the hand-written roles
