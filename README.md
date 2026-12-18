@@ -92,6 +92,13 @@ For a practical reading path:
 - [`shared/frame_reader.hpp`](https://github.com/labodj/lsh-protocol/blob/main/shared/frame_reader.hpp)
   The reference ArduinoJson adapter. Core and Bridge ship local copies generated
   by their update command. Other implementations can use any compatible decoder.
+- [`shared/msgpack_frame_receiver.hpp`](./shared/msgpack_frame_receiver.hpp)
+  A standalone C++17 UART receiver for the escaped MsgPack stream. Supply the
+  four delimiter and escape constants and a caller-owned buffer. Feed bytes
+  with `consumeByte`. On `FrameComplete`, read `frameLength()` bytes and call
+  `reset()`. An invalid escape or overflow discards the frame at the closing
+  delimiter. `resetIfIdle` abandons an unfinished frame on timeout. UART reads,
+  timeouts and payload decoding remain under the implementation's control.
 - `shared/lsh_protocol_golden_payloads.json`
   Human-readable examples plus `wireVectors` with logical payload, raw MQTT MsgPack
   and escaped UART bytes (hex). The native core receiver, native bridge writers and
