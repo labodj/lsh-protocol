@@ -1,8 +1,8 @@
-<h1 align="center"><picture><source media="(prefers-color-scheme: dark)"
-  srcset="https://raw.githubusercontent.com/labodj/lsh-protocol/main/assets/lsh-protocol-dark.webp"
-><img width="96" height="96" alt=""
-  src="https://raw.githubusercontent.com/labodj/lsh-protocol/main/assets/lsh-protocol.webp"
-></picture><br>Labo Smart Home Protocol</h1>
+<h1 align="center">
+  <img width="96" height="96" alt=""
+    src="https://raw.githubusercontent.com/labodj/lsh-protocol/main/assets/lsh-protocol.svg"><br>
+  Labo Smart Home Protocol
+</h1>
 
 <p align="center">
   <a href="https://github.com/labodj/lsh-protocol/actions/workflows/ci.yml"><img
