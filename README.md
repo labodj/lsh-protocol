@@ -203,7 +203,7 @@ the [test dependencies](#generator-usage) installed. Use the protocol's own
 tag. A tag with the same name in a consumer can refer to a different commit.
 
 ```bash
-tag=v3.0.1
+tag=v3.0.2
 protocol=$(git rev-parse --show-toplevel)
 revision=$(git rev-parse --verify "refs/tags/$tag^{commit}")
 tree=$(git rev-parse "$revision^{tree}")
