@@ -347,6 +347,14 @@ When the wire contract changes:
    protocol repository. Follow [consumer integration](#consumer-integration)
    for that revision and review each consumer's generated changes separately.
 
+## Verify a download
+
+For an immutable [release](https://github.com/labodj/lsh-protocol/releases),
+follow **Verify the download** in its notes before using the file.
+Choose the attached `lsh-protocol.tar.gz`, manifest or JSON schema. The
+commands verify the file against the tag, source commit and release
+workflow. The automatic source archives are separate.
+
 ## Versioning
 
 Use these concepts precisely:
